@@ -1,0 +1,6 @@
+# MSKLC build output - published as a GitHub Release, not committed
+litaltgr/
+*.msi
+*.dll
+*.zip
+setup.exe
