@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="LitAltGrNect" Language="1033" Version="$(var.Version)" Manufacturer="NECT UAB (nect.eu)" UpgradeCode="6B1F4E2A-27A1-4C1D-9E0B-0A27C0DE0064">
+    <Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" Description="LitAltGrNect klaviatūros išdėstymas" Manufacturer="NECT UAB"/>
+    <Media Id="1" Cabinet="k.cab" EmbedCab="yes"/>
+    <Property Id="ARPURLINFOABOUT" Value="https://nect.eu/atsisiusti/"/>
+    <Property Id="ARPNOMODIFY" Value="1"/>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="System64Folder">
+        <Component Id="Dll" Guid="*" Win64="yes">
+          <File Id="dll" Name="LitAltGr.dll" Source="build/amd64/LitAltGr.dll" KeyPath="yes"/>
+          <RegistryKey Root="HKLM" Key="SYSTEM\CurrentControlSet\Control\Keyboard Layouts\a0270427">
+            <RegistryValue Name="Layout File" Type="string" Value="LitAltGr.dll"/>
+            <RegistryValue Name="Layout Text" Type="string" Value="LitAltGrNect"/>
+            <RegistryValue Name="Layout Display Name" Type="expandable" Value="@%SystemRoot%\system32\LitAltGr.dll,-1000"/>
+            <RegistryValue Name="Layout Id" Type="string" Value="0a27"/>
+            <RegistryValue Name="Layout Component ID" Type="string" Value="6B1F4E2A27A14C1D9E0B0A27C0DE0427"/>
+          </RegistryKey>
+        </Component>
+      </Directory>
+      <Directory Id="SystemFolder"><Component Id="DllWow" Guid="6B1F4E2A-27A1-4C1D-9E0B-0A27C0DE0032" Win64="no"><File Id="dllwow" Name="LitAltGr.dll" Source="build/wow64/LitAltGr.dll" KeyPath="yes"/></Component></Directory>
+    </Directory>
+    <Feature Id="Main" Level="1"><ComponentRef Id="Dll"/><ComponentRef Id="DllWow"/></Feature>
+  </Product>
+</Wix>

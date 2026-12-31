@@ -1,15 +1,24 @@
-# Building from source
+# Surinkimas
 
-The layout is built with Microsoft Keyboard Layout Creator (MSKLC) 1.4 on Windows.
+## Linux (taip daromi leidimai)
 
-1. Install [MSKLC 1.4](https://www.microsoft.com/en-us/download/details.aspx?id=102134). It needs .NET Framework 3.5, which Windows offers to enable on first start.
-2. File → Load Source File → `LitAltGr.klc`.
-3. Project → Validate Layout. Warnings are fine, errors are not.
-4. Project → Build DLL and Setup Package. The output folder `litaltgr` appears in Documents.
-5. Zip the whole output folder as it is. The MSI files are not self-contained: they need the `amd64`, `i386`, `ia64` and `wow64` folders next to them.
+```
+apt install wine64 msitools wixl p7zip-full
+./build.sh 2.0
+```
 
-## Notes
+- DLL'us iš `LitAltGr.klc` sukompiliuoja Microsoft `kbdutool.exe` iš MSKLC 1.4 (per wine; MSKLC parsisiunčiamas automatiškai į `.tools/`): `i386`, `amd64` ir `wow64` (32 bitų programoms 64 bitų Windows).
+- MSI surenka `wixl` iš `installer/litaltgr-x64.wxs` ir `-x86.wxs`. x64 MSI deda `amd64` DLL į System32, `wow64` DLL į SysWOW64 ir registruoja išdėstymą `HKLM\SYSTEM\CurrentControlSet\Control\Keyboard Layouts\a0270427` (Layout Id `0a27`).
+- Rezultatas `dist/litaltgr.zip`: abu MSI ir `ijungti.cmd` (prideda išdėstymą vartotojo kalbų sąraše, `0427:A0270427`).
+- Leidimas: GitHub Release `vX.Y` su `litaltgr.zip`. nect.eu/atsisiusti jį pasiima svetainės diegimo metu.
 
-- The internal layout name (`LitAltGr`) is limited to 8 characters by MSKLC. The name shown in Windows is `LitAltGrNect`.
-- Before installing a rebuilt version, uninstall the previous one and restart Windows. Otherwise Explorer keeps the old DLL loaded and can crash when the layout is selected.
-- `LitAltGr.klc` is UTF-16 LE with CRLF line endings. Keep that encoding when editing.
+## Windows (MSKLC GUI)
+
+1. Įdiekite [MSKLC 1.4](https://www.microsoft.com/en-us/download/details.aspx?id=102134) (reikia .NET Framework 3.5).
+2. File → Load Source File → `LitAltGr.klc` → Project → Validate Layout → Build DLL and Setup Package.
+
+## Pastabos
+
+- Vidinis vardas `LitAltGr` — MSKLC riboja iki 8 simbolių. Windows rodomas `LitAltGrNect`.
+- Prieš diegiant naują versiją seną pašalinkite ir perkraukite Windows — kitaip Explorer laiko seną DLL ir gali nulūžti.
+- `LitAltGr.klc` — UTF-16 LE su CRLF. Redaguojant koduotę palikite.

@@ -4,3 +4,6 @@ litaltgr/
 *.dll
 *.zip
 setup.exe
+.tools/
+build/
+dist/

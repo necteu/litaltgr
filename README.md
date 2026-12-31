@@ -4,10 +4,11 @@ Lietuviškos raidės angliškoje (US) klaviatūroje. Klaviatūra lieka įprasta 
 
 ## Kaip įdiegti
 
-1. Parsisiųskite `litaltgr.zip` iš [nect.eu/atsisiusti](https://nect.eu/atsisiusti/).
-2. Išpakuokite visą archyvą (dešinys pelės klavišas → *Extract All*). Iš ZIP vidaus diegimas neveiks.
-3. Paleiskite `setup.exe`. Jei Windows parodo „Windows apsaugojo jūsų kompiuterį“, spauskite *Daugiau informacijos* → *Vis tiek paleisti*.
-4. Perkraukite kompiuterį, jei išdėstymas neatsirado sąraše.
+1. Parsisiųskite `litaltgr.zip` iš [nect.eu/atsisiusti](https://nect.eu/atsisiusti/) ir išpakuokite.
+2. Paleiskite `LitAltGrNect-2.0-x64.msi` (32 bitų Windows — `x86.msi`). Jei Windows parodo „Windows apsaugojo jūsų kompiuterį“, spauskite *Daugiau informacijos* → *Vis tiek paleisti*.
+3. Paleiskite `ijungti.cmd` — jis prideda išdėstymą prie lietuvių kalbos klaviatūrų.
+   Arba rankiniu būdu: *Parametrai → Laikas ir kalba → Kalba ir regionas → Lietuvių → Kalbos parinktys → Pridėti klaviatūrą → LitAltGrNect*.
+4. Jei išdėstymo sąraše nematyti, perkraukite kompiuterį.
 
 ## Kaip naudotis
 
@@ -45,4 +46,4 @@ Išdėstymą įjunkite su **Win + Tarpas** ir pasirinkite *LitAltGrNect*. Tada:
 
 ---
 
-Šaltinis: `LitAltGr.klc` (Microsoft Keyboard Layout Creator 1.4), kaip surinkti — [BUILD.md](BUILD.md). · [nect.eu](https://nect.eu)
+Šaltinis: `LitAltGr.klc` (Microsoft Keyboard Layout Creator 1.4), surinkimas — [BUILD.md](BUILD.md). · [nect.eu](https://nect.eu)
