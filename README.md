@@ -14,8 +14,8 @@ Lietuviškos raidės angliškoje (US) klaviatūroje. Klaviatūra lieka įprasta 
 
 Išdėstymą įjunkite su **Win + Tarpas** ir pasirinkite *LitAltGrNect*. Tada:
 
-- **AltGr + raidė** — mažoji lietuviška raidė (AltGr + S = š)
-- **Shift + AltGr + raidė** — didžioji (Š)
+- **AltGr + raidė** — mažoji lietuviška raidė (AltGr + s = š)
+- **Shift + AltGr + raidė** — didžioji (Shift + AltGr + s = Š)
 - **AltGr + 4** — €
 
 <details>
